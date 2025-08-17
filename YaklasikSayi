@@ -1,0 +1,40 @@
+import java.util.ArrayList;
+ import java.util.Collections;
+
+ public class Main {
+     public static void main(String[] args) {
+         // 1. Adım: Benzersiz ve pozitif 10 sayı içeren ArrayList oluştur
+         ArrayList<Integer> sayilar = new ArrayList<>();
+         sayilar.add(34);
+         sayilar.add(12);
+         sayilar.add(57);
+         sayilar.add(3);
+         sayilar.add(19);
+         sayilar.add(44);
+         sayilar.add(26);
+         sayilar.add(8);
+         sayilar.add(60);
+         sayilar.add(39);
+
+         // 2. Adım: Listeyi sırala
+         Collections.sort(sayilar);
+
+         // 3. Adım: En küçük farkı bul
+         int minFark =1599999999;
+         int sayi1 = 0;
+         int sayi2 = 0;
+
+         for (int i = 0; i < sayilar.size() - 1; i++) {
+             int fark = Math.abs(sayilar.get(i) - sayilar.get(i + 1));
+             if (fark < minFark) {
+                 minFark = fark;
+                 sayi1 = sayilar.get(i);
+                 sayi2 = sayilar.get(i + 1);
+             }
+         }
+
+         // 4. Adım: Sonucu yazdır
+         System.out.println("Birbirine en yakın iki eleman: " + sayi1 + " ve " + sayi2);
+         System.out.println("Fark: " + minFark);
+     }
+ }
