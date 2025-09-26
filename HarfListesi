@@ -1,0 +1,32 @@
+public class HarfListesi {
+    public static void main(String[] args) {
+        ArrayList<String> harfListesi = new ArrayList<>();
+        Random random = new Random();
+        Scanner scanner = new Scanner(System.in);
+
+        // Rastgele 4 harf oluştur ve listeye ekle
+        for (int i = 0; i < 4; i++) {
+            char rastgeleHarf = (char) ('a' + random.nextInt(26)); // a-z arasında harf üretir
+            harfListesi.add(String.valueOf(rastgeleHarf));
+        }
+
+        System.out.println("Başlangıç Listesi: " + harfListesi);
+
+        // 4 kez kullanıcıdan harf al
+        for (int i = 0; i < 4; i++) {
+            System.out.print((i + 1) + ". harfi giriniz: ");
+            String girilenHarf = scanner.next().toLowerCase(); // Küçük harfe çevir
+
+            if (harfListesi.contains(girilenHarf)) {
+                // Harf listede varsa -> ilk bulduğu indeksi değiştir
+                int index = harfListesi.indexOf(girilenHarf);
+                harfListesi.set(index, "found");
+            } else {
+                // Harf listede yoksa -> listeye ekle
+                harfListesi.add(girilenHarf);
+            }
+        }
+
+        System.out.println("Güncellenmiş Liste: " + harfListesi);
+    }
+}
